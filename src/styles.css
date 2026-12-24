@@ -1,0 +1,606 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+/* Fonts ship with the site's own stylesheet: a font stylesheet on another domain delays first paint. */
+@import "@fontsource-variable/sora/wght.css";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-ext-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-ext-500.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-ext-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/ibm-plex-mono/latin-ext-500.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Visual animation has no duplicate text nodes for document readers. */
+.visual-text::before {
+  content: attr(data-visual-text);
+}
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Sora Variable", "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Single dark theme: near-black surfaces, one accent (orchid pink-purple = --primary). */
+:root {
+  color-scheme: dark;
+  --radius: 0.375rem;
+  --background: oklch(0.125 0.004 320);
+  --foreground: oklch(0.965 0.004 320);
+  --card: oklch(0.16 0.005 320);
+  --card-foreground: oklch(0.965 0.004 320);
+  --popover: oklch(0.16 0.005 320);
+  --popover-foreground: oklch(0.965 0.004 320);
+  --primary: oklch(0.76 0.2 332);
+  --primary-foreground: oklch(0.15 0.04 332);
+  --secondary: oklch(0.2 0.005 320);
+  --secondary-foreground: oklch(0.965 0.004 320);
+  --muted: oklch(0.2 0.005 320);
+  --muted-foreground: oklch(0.74 0.008 320);
+  --accent: oklch(0.22 0.006 320);
+  --accent-foreground: oklch(0.965 0.004 320);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.76 0.2 332);
+  /* Bull Run stage scenery only: the one place besides the avatar glow with extra colours. */
+  --stage-globatalent: oklch(0.82 0.16 75);
+  --stage-amulet: oklch(0.82 0.17 160);
+  --stage-pondo: oklch(0.8 0.13 225);
+  --stage-realfi: var(--primary);
+  --chart-1: oklch(0.76 0.2 332);
+  --chart-2: oklch(0.74 0.008 320);
+  --chart-3: oklch(0.55 0.008 320);
+  --chart-4: oklch(0.4 0.008 320);
+  --chart-5: oklch(0.3 0.008 320);
+  --sidebar: oklch(0.16 0.005 320);
+  --sidebar-foreground: oklch(0.965 0.004 320);
+  --sidebar-primary: oklch(0.76 0.2 332);
+  --sidebar-primary-foreground: oklch(0.15 0.04 332);
+  --sidebar-accent: oklch(0.22 0.006 320);
+  --sidebar-accent-foreground: oklch(0.965 0.004 320);
+  --sidebar-border: oklch(1 0 0 / 11%);
+  --sidebar-ring: oklch(0.76 0.2 332);
+
+  --grid-line: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --grid-size: 56px;
+  --grid-line-strong: color-mix(in oklab, var(--primary) 20%, transparent);
+  --shadow-glow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent),
+    0 12px 40px -12px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
+/* Small monospace "on-chain data" label. */
+@utility chain-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Tight editorial headline. */
+@utility headline {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+/* Faint drifting grid behind the whole page. */
+@utility site-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  animation: grid-drift 28s linear infinite;
+}
+
+/* Brighter accent grid that fades out towards the edges (Contact). */
+@utility site-grid-strong {
+  background-image:
+    linear-gradient(to right, var(--grid-line-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-strong) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  animation: grid-drift 28s linear infinite;
+  mask-image: radial-gradient(ellipse at center, black 25%, transparent 78%);
+}
+
+/* The two button styles used everywhere. */
+@utility btn-primary {
+  @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-md bg-primary px-7 text-base font-medium text-primary-foreground transition-[transform,box-shadow] duration-200;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@utility btn-outline {
+  @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-md border border-foreground/35 px-7 text-base font-medium text-foreground transition-[transform,border-color,color,box-shadow] duration-200;
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Card that leans towards the pointer; --rx/--ry are set by TiltCard. */
+@utility tilt-card {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 220ms ease-out;
+}
+
+@utility animate-caret {
+  animation: caret 1s steps(1) infinite;
+}
+
+@utility animate-pulse-dot {
+  animation: pulse-dot 1.8s ease-out infinite;
+}
+
+@utility animate-orb {
+  animation: orb 16s ease-in-out infinite alternate;
+}
+
+@utility animate-hash-fall {
+  animation: hash-fall 2.2s linear both;
+}
+
+/* Film-grain noise overlay. */
+@utility site-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.07;
+}
+
+@utility animate-rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@utility animate-sync {
+  animation: sync 0.6s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+@utility animate-scroll-dot {
+  animation: scroll-dot 1.9s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+
+@keyframes grid-drift {
+  to {
+    background-position: var(--grid-size) var(--grid-size);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes sync {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(-100%);
+  }
+  70%,
+  100% {
+    transform: translateY(260%);
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 60%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@keyframes orb {
+  to {
+    transform: translate3d(6%, -8%, 0) scale(1.15);
+  }
+}
+
+@keyframes hash-fall {
+  from {
+    transform: translateY(-110%);
+  }
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-grid,
+  .site-grid-strong,
+  .animate-orb,
+  .animate-pulse-dot,
+  .animate-caret,
+  .animate-sync,
+  .animate-rise,
+  .animate-scroll-dot {
+    animation: none !important;
+  }
+
+  .tilt-card {
+    transform: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Manchester weather: rain drops and a dimmer sun (see SiteModes). */
+@utility animate-rain {
+  animation: rain-fall 0.9s linear infinite;
+}
+
+@utility weather-sun {
+  transition:
+    opacity 0.8s ease,
+    filter 0.8s ease;
+}
+
+[data-weather="manchester"] .weather-sun {
+  opacity: 0.15;
+  filter: saturate(0.3);
+}
+
+/* The short "Manchester mode" / "Barcelona mode" note: rises in, holds, fades. Still when motion is reduced. */
+@utility animate-mode-note {
+  animation: mode-note 2.2s ease-out both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* The "More Manchester this way" link fades in once the mode note has had its moment. */
+@utility animate-nudge {
+  animation: nudge-in 0.4s ease-out both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes nudge-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+@keyframes mode-note {
+  0% {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+  12%,
+  80% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+}
+
+@keyframes rain-fall {
+  from {
+    translate: 0 -10vh;
+  }
+  to {
+    translate: -5vh 110vh;
+  }
+}
+
+/*
+ * 80s mode: a hidden skin switched on by html[data-era="80s"] (see EraLayer). Theme only: it
+ * retints the tokens and restyles headings, buttons and the backdrop; it never changes copy.
+ * The --retro-* colours exist only inside this block.
+ */
+html[data-era="80s"] {
+  --radius: 0rem;
+  --retro-cyan: oklch(0.86 0.13 200);
+  --retro-purple: oklch(0.6 0.24 300);
+  --retro-sun: oklch(0.87 0.17 85);
+  --background: oklch(0.13 0.05 295);
+  --card: oklch(0.18 0.07 295);
+  --popover: oklch(0.18 0.07 295);
+  --primary: oklch(0.76 0.23 340);
+  --primary-foreground: oklch(0.14 0.06 340);
+  --secondary: oklch(0.23 0.07 295);
+  --muted: oklch(0.23 0.07 295);
+  --muted-foreground: oklch(0.84 0.05 300);
+  --accent: oklch(0.26 0.08 295);
+  --border: color-mix(in oklab, var(--retro-cyan) 28%, transparent);
+  --input: color-mix(in oklab, var(--retro-cyan) 48%, transparent);
+  --ring: var(--retro-cyan);
+  --grid-line: color-mix(in oklab, var(--retro-cyan) 9%, transparent);
+  --grid-line-strong: color-mix(in oklab, var(--retro-cyan) 30%, transparent);
+  --shadow-glow:
+    0 0 0 2px var(--primary),
+    6px 6px 0 0 var(--retro-cyan);
+  /* Bull Run in arcade-cabinet colours. */
+  --stage-globatalent: oklch(0.9 0.19 100);
+  --stage-amulet: oklch(0.87 0.25 145);
+  --stage-pondo: var(--retro-cyan);
+  --stage-realfi: var(--primary);
+}
+
+html[data-era="80s"] :focus-visible {
+  outline-color: var(--retro-cyan);
+}
+
+/* Retro display lettering; the chrome finish goes on page and section titles only. */
+html[data-era="80s"] .headline {
+  font-family: "Orbitron", var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  overflow-wrap: break-word;
+}
+
+html[data-era="80s"] :is(h1, h2).headline:not([class*="text-primary"]) {
+  background-image: linear-gradient(
+    to bottom,
+    oklch(0.99 0.01 300) 0%,
+    oklch(0.9 0.07 300) 46%,
+    oklch(0.84 0.14 340) 52%,
+    oklch(0.93 0.08 200) 100%
+  );
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px color-mix(in oklab, var(--primary) 45%, transparent));
+}
+
+/* Pixel buttons: square, hard offset shadow, bitmap lettering. */
+html[data-era="80s"] :is(.btn-primary, .btn-outline) {
+  border-radius: 0;
+  font-family: "Silkscreen", var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  box-shadow: 4px 4px 0 0 var(--retro-cyan);
+  transition: none;
+}
+
+html[data-era="80s"] .btn-outline {
+  border: 2px solid var(--retro-cyan);
+  box-shadow: 4px 4px 0 0 var(--primary);
+}
+
+html[data-era="80s"] .btn-primary:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--retro-cyan);
+}
+
+html[data-era="80s"] .btn-outline:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--primary);
+  border-color: var(--retro-cyan);
+  color: var(--retro-cyan);
+}
+
+/* Synthwave sunset over a neon floor, pinned behind the page. */
+.era-sunset {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: -10;
+  height: 44vh;
+  overflow: hidden;
+  pointer-events: none;
+  /* Kept faint: body text scrolls over it. */
+  opacity: 0.3;
+  mask-image: linear-gradient(to bottom, transparent, black 35%);
+}
+
+.era-sun {
+  position: absolute;
+  left: 50%;
+  bottom: 30%;
+  width: min(36vh, 70vw);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background-image: linear-gradient(to bottom, var(--retro-sun) 10%, var(--primary) 70%, var(--retro-purple));
+  mask-image: linear-gradient(
+    to bottom,
+    black 0 46%,
+    transparent 46% 49%,
+    black 49% 58%,
+    transparent 58% 62%,
+    black 62% 70%,
+    transparent 70% 75%,
+    black 75% 82%,
+    transparent 82% 88%,
+    black 88% 100%
+  );
+}
+
+.era-floor {
+  position: absolute;
+  inset: 55% -60% auto -60%;
+  height: 160%;
+  border-top: 2px solid var(--primary);
+  background-color: var(--background);
+  background-image:
+    linear-gradient(to right, var(--retro-cyan) 2px, transparent 2px),
+    linear-gradient(to bottom, var(--retro-cyan) 2px, transparent 2px);
+  background-size: 72px 72px;
+  transform: perspective(260px) rotateX(64deg);
+  transform-origin: top center;
+  animation: era-floor 1.8s linear infinite;
+}
+
+/* Faint VHS scanlines over everything; never in the way of a tap. */
+.era-scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    oklch(0 0 0 / 16%) 2px 3px
+  );
+}
+
+.era-rec {
+  position: fixed;
+  top: 4.75rem;
+  right: 0.875rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  pointer-events: none;
+  color: var(--foreground);
+  text-shadow: 0 0 6px color-mix(in oklab, var(--background) 90%, transparent);
+}
+
+.era-rec-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--destructive);
+  animation: caret 1.4s steps(1) infinite;
+}
+
+@keyframes era-floor {
+  to {
+    background-position: 0 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .era-floor,
+  .era-rec-dot {
+    animation: none !important;
+  }
+}
