@@ -1,61 +1,29 @@
-# Rob Spitz Story
+# Rob Spitz Story - robspitz.com
 
-Build a personal portfolio website for Rob Spitz (robspitz.com), Head of Marketing in Web3, based in Barcelona. Audience: founders, hiring managers and recruiters at crypto, DeFi and RWA companies. They skim fast, often on mobile, so the first screen must make it instantly clear who Rob is and why he's worth hiring.
+The code behind [robspitz.com](https://robspitz.com), my personal site.
 
-CONCEPT: "On-chain portfolio" – the site feels like a premium blockchain explorer crossed with an editorial magazine. It must NOT look like a generic template.
-- Near-black background with a very faint animated grid and subtle noise texture
-- Large, confident editorial headlines in a tight geometric sans-serif; clean, readable body font
-- Small monospace labels styled like on-chain data, e.g. "BLOCK #001", "TX 0x4f…a91 · CONFIRMED"
-- One accent colour only: electric green, used sparingly for highlights, ticks, hover states and active nav
-- Results marked with green "confirmed" ticks
-- Smooth, purposeful motion: scroll reveals, number counters, subtle hover lifts. Nothing gimmicky or slow.
-- Mobile-first, fast-loading, accessible (strong contrast, alt text on all images)
+I am a Head of Marketing specialising in product launches and go-to-market, based in Barcelona. Nine years across fintech, Web3 and AI, taking products from testnet to launch and growing them. This site is the portfolio: case studies, career history, writing and the tools I have built.
 
-NAVIGATION: sticky top nav with "ROB SPITZ" wordmark on the left; links Work · Experience · Speaking · About · Contact; and a green-outlined "Download CV" button. Collapses into a clean menu on mobile.
+## Headline numbers
 
-HERO (full screen):
-- Background: the uploaded photo IMG_4071.jpeg with a dark gradient overlay so text is readable. Build it so I can later swap in a muted, autoplaying, looping background video (hero-reel.mp4) with the photo as the fallback/poster.
-- Monospace label above the headline: "HEAD OF MARKETING · WEB3 · BARCELONA"
-- Headline: "I take Web3 protocols from zero to launch – and grow them."
-- Subheadline: "9 years in Web3. Token launches, go-to-market, community and partnerships – from testnet to mainnet."
-- Buttons: "See my work" (solid green, scrolls to Work) and "Get in touch" (outlined, scrolls to Contact)
-- Small caption bottom-left: "Speaking at ETHDenver"
-- Subtle animated scroll indicator at the bottom
+- **$5.6M** deposited in month one at RealFi, 3,195 activated wallets against a 2,000 target
+- **3,000+** testnet users before launch at RealFi
+- **150k+** community built from zero at Amulet (2024 peak), **86%** testnet-to-mainnet conversion
+- **$30M+** raised in 12 hours at Hero / Raise ([evidence](https://www.crowdfundinsider.com/2018/02/128518-hero-token-ico-says-30-million-raised-12-hours/))
+- **12+** person marketing team led at Amulet
 
-PROOF BAR directly under the hero: a horizontal strip of stats that count up when scrolled into view. Each stat has a big number and a small monospace label underneath:
-- $5.6M – TVL in month one
-- 3,000+ – testnet users
-- $20M – raised in 12 hours
-- 150k+ – community built
-- $100M – peak market cap
-- 12 – person team led
-On mobile, show these as a 2-column grid.
+## Rob Spitz Labs
 
-Below the stats, a muted row of company names in small caps: RealFi · KOLZ · Pondo · Amulet · Swyg · Globatalent
+Small tools I have built to make growth decisions less hand-wavy:
 
-After this, add clearly labelled empty placeholder sections with headings for: Work, Experience, Speaking, About, Contact. I'll fill them in with follow-up prompts.
+- [Growth Leak](https://growthleak.robspitz.com) - funnel diagnosis as leaking pipes, ranked by money against your own targets
+- [Worth It?](https://worthit.robspitz.com) - growth experiment ROI planner: should you run that test?
+- [Launch Countdown](https://launch.robspitz.com) - launch checklist planner and simulation game
 
-Footer: "© Rob Spitz · robspitz.com" with placeholder icons for LinkedIn, X and Telegram.
+## About this repo
 
-This project was built with [Lovable](https://lovable.dev).
+This is a sanitised public snapshot of the site codebase, published as portfolio proof. The live site is edited and deployed separately, so this snapshot does not auto-update. Two PNG favicons are excluded because they could not be pushed through the tooling used to publish the snapshot.
 
-**Live app**: https://rob-spitz-story.lovable.app
+Built with [Lovable](https://lovable.dev), React and TypeScript. Bilingual EN/ES.
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ca34bacf-44a8-4aeb-bb68-27382fbe2744).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+Live site: https://robspitz.com
